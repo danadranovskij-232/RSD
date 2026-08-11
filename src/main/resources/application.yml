@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: pz12Dranovskiy
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: danadranovskij@gmail.com
+    password: ${SMTP_APP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  google:
+    credentials-path: classpath:google-credentials.json
+    spreadsheet-id: "1lY_39Zy3RjACEmeicYsLtCSk_w_DZkr0Iw8zbbVmA1g"
+    range: "A1:Z60"                                 # аркуш + діапазон
+  report:
+    cron: "0/10 * * * * *"                       #  у будні
+    html: false                                     # true → HTML-лист (бонус), false → plain text
+    filter-period: last-day                        # none | day | week | last-day — останній заповнений стовпець
+  mail:
+    from: "danadranovskij@gmail.com"
+    to:
+      - "danadranovskij@gmail.com"
+      - "danyl.sydorenko@viti.edu.ua"
+      - "danyl.sydorenko@viti.edu.ua"
